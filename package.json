@@ -14,6 +14,7 @@
     "build:publish:css": "cp -r dist/leppi-chat-widget.min.css ../frontend/public/embed/leppi-chat-widget.min.css",
     "lint": "yarn prettier --ignore-path ../.prettierignore --write ./src",
     "verify:translations": "cd src/locales && node verifyTranslations.mjs",
+    "test": "node --test \"src/**/*.test.js\"",
     "normalize:translations": "cd src/locales && node normalizeEn.mjs"
   },
   "dependencies": {

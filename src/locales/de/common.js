@@ -7,6 +7,9 @@ const TRANSLATIONS = {
     "message-copied": "Kopiert!",
     "session-id": "Sitzung ID",
     "email-support": "EMail Support",
+    "ai-notice": "Sie chatten mit einem KI-Assistenten (AI). Er kann sich irren: Prüfen Sie wichtige Informationen.",
+    "ai-notice-label": "Hinweis zu künstlicher Intelligenz",
+    "privacy-policy": "Datenschutzerklärung",
   },
 };
 

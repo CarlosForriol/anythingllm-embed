@@ -6,6 +6,9 @@ const TRANSLATIONS = {
     "message-copied": "Nukopijuota!",
     "session-id": "Sesijos ID",
     "email-support": "Pagalba el. paštu",
+    "ai-notice": "Jūs kalbatės su DI (AI) asistentu. Jis gali klysti: patikrinkite svarbią informaciją.",
+    "ai-notice-label": "Pranešimas apie dirbtinį intelektą",
+    "privacy-policy": "Privatumo politika",
   },
 };
 

@@ -7,6 +7,9 @@ const TRANSLATIONS = {
     "message-copied": "Kopieret!",
     "session-id": "Sessions-id",
     "email-support": "E-mail support",
+    "ai-notice": "Du chatter med en AI-assistent. Den kan tage fejl: tjek vigtige oplysninger.",
+    "ai-notice-label": "Meddelelse om kunstig intelligens",
+    "privacy-policy": "Privatlivspolitik",
   },
 };
 
