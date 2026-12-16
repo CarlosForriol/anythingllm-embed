@@ -8,7 +8,9 @@ const MARKER_RE = /\[\[\s*formulario\s*\]\]/gi;
 // While streaming, a half-written marker ("[[form") must not flash on screen.
 const PARTIAL_MARKER_RE = /\[\[?[a-z]*\]?$/i;
 
-export function splitLeadMarker(text = "") {
+// Failed replies carry null content, which a default parameter does not cover.
+export function splitLeadMarker(content) {
+  const text = content ?? "";
   const hasForm = MARKER_RE.test(text);
   MARKER_RE.lastIndex = 0;
   const clean = text.replace(MARKER_RE, "").replace(PARTIAL_MARKER_RE, "");
