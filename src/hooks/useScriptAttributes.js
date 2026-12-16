@@ -1,6 +1,11 @@
 import { useEffect, useState } from "react";
 import { embedderSettings } from "../main";
 
+const DEFAULT_SPONSOR_LINK = "https://lexppia.es";
+// The old default domain no longer resolves. Snippets and saved settings that
+// still carry exactly it are treated as the default, so they follow it.
+const RETIRED_SPONSOR_LINK = /^https:\/\/leppi\.es\/?$/;
+
 const DEFAULT_SETTINGS = {
   embedId: null, //required
   baseApiUrl: null, // required
@@ -26,7 +31,7 @@ const DEFAULT_SETTINGS = {
   headerColor: null, // hex override of --lex-header-bg (issue #62)
   noSponsor: null, // Shows sponsor in footer of chat
   sponsorText: "Impulsado por Lexppia", // default sponsor text
-  sponsorLink: "https://leppi.es", // default sponsor link
+  sponsorLink: DEFAULT_SPONSOR_LINK, // default sponsor link
   position: "bottom-right", // position of chat button/window
   assistantName: "Asistente Lexppia", // default assistant name
   assistantIcon: null, // default assistant icon
@@ -65,9 +70,12 @@ export default function useGetScriptAttributes() {
           "[AnythingLLM Embed Module::Abort] - Invalid script tag setup detected. Missing required parameters for boot!"
         );
 
+      const parsed = parseAndValidateEmbedSettings(embedderSettings.settings);
+      if (RETIRED_SPONSOR_LINK.test(String(parsed.sponsorLink ?? "").trim()))
+        parsed.sponsorLink = DEFAULT_SPONSOR_LINK;
       setSettings({
         ...DEFAULT_SETTINGS,
-        ...parseAndValidateEmbedSettings(embedderSettings.settings),
+        ...parsed,
         loaded: true,
       });
     }
