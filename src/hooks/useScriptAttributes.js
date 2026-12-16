@@ -37,6 +37,8 @@ const DEFAULT_SETTINGS = {
   language: "es", // language of chat interface
   sendMessageText: null, // override text for send message button
   resetChatText: null, // override text for reset chat button
+  aiNotice: null, // texto propio del aviso de IA; el aviso se muestra siempre
+  privacyUrl: null, // política de privacidad del cliente, enlazada en el aviso
 
   // behaviors
   openOnLoad: "off", // or "on"

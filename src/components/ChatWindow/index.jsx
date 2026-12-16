@@ -5,6 +5,7 @@ import ChatContainer from "./ChatContainer";
 import Sponsor from "../Sponsor";
 import { ChatHistoryLoading } from "./ChatContainer/ChatHistory";
 import ResetChat from "../ResetChat";
+import AiNotice from "../AiNotice";
 
 export default function ChatWindow({ closeChat, settings, sessionId }) {
   const { chatHistory, setChatHistory, loading } = useChatHistory(
@@ -22,6 +23,7 @@ export default function ChatWindow({ closeChat, settings, sessionId }) {
           closeChat={closeChat}
           setChatHistory={setChatHistory}
         />
+        <AiNotice settings={settings} />
         <ChatHistoryLoading />
         <div className="allm-pt-4 allm-pb-2 allm-h-fit allm-gap-y-1">
           <SessionId />
@@ -44,6 +46,7 @@ export default function ChatWindow({ closeChat, settings, sessionId }) {
           setChatHistory={setChatHistory}
         />
       )}
+      <AiNotice settings={settings} />
       <div className="allm-flex-grow allm-overflow-y-auto allm-bg-lex-body">
         <ChatContainer
           sessionId={sessionId}
