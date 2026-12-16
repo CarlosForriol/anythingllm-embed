@@ -37,10 +37,13 @@ const DEFAULT_SETTINGS = {
   language: "es", // language of chat interface
   sendMessageText: null, // override text for send message button
   resetChatText: null, // override text for reset chat button
+  aiNotice: null, // texto propio del aviso de IA; el aviso se muestra siempre
+  privacyUrl: null, // política de privacidad del cliente, enlazada en el aviso
 
   // behaviors
   openOnLoad: "off", // or "on"
   supportEmail: null, // string of email for contact
+  privacyUrl: null, // privacy policy linked from the lead form consent (#67)
   username: null, // The display or readable name set on a script
   defaultMessages: [], // list of strings for default messages.
 };
