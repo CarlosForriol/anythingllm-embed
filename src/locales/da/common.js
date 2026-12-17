@@ -7,7 +7,8 @@ const TRANSLATIONS = {
     "message-copied": "Kopieret!",
     "session-id": "Sessions-id",
     "email-support": "E-mail support",
-    "ai-notice": "Du chatter med en AI-assistent. Den kan tage fejl: tjek vigtige oplysninger.",
+    "ai-notice":
+      "Du chatter med en AI-assistent. Den kan tage fejl: tjek vigtige oplysninger.",
     "ai-notice-label": "Meddelelse om kunstig intelligens",
     "privacy-policy": "Privatlivspolitik",
   },
@@ -32,6 +33,13 @@ const TRANSLATIONS = {
       "Thanks, {{name}}! We'll call you within 10 minutes during business hours.",
     "error-phone": "Check the phone number.",
     "error-required": "Fill in name and phone, and accept the call.",
+  },
+  rating: {
+    label: "Rate this answer",
+    up: "Helpful answer",
+    down: "Unhelpful answer",
+    thanks: "Thanks for your feedback",
+    error: "Your rating could not be saved",
   },
 };
 

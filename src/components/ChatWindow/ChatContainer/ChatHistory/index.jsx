@@ -107,6 +107,8 @@ export default function ChatHistory({ settings = {}, history = [] }) {
               error={props.error}
               errorMsg={props.errorMsg}
               allowLeadForm={index === leadFormIndex}
+              ratingId={props.ratingId}
+              rating={props.rating}
             />
           );
         })}

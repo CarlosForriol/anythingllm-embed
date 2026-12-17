@@ -7,7 +7,8 @@ const TRANSLATIONS = {
     "message-copied": "کپی شد!",
     "session-id": "شناسه جلسه",
     "email-support": "پشتیبانی ایمیل",
-    "ai-notice": "شما با یک دستیار هوش مصنوعی (AI) گفتگو می‌کنید. ممکن است اشتباه کند: اطلاعات مهم را بررسی کنید.",
+    "ai-notice":
+      "شما با یک دستیار هوش مصنوعی (AI) گفتگو می‌کنید. ممکن است اشتباه کند: اطلاعات مهم را بررسی کنید.",
     "ai-notice-label": "اطلاعیه هوش مصنوعی",
     "privacy-policy": "سیاست حفظ حریم خصوصی",
   },
@@ -32,6 +33,13 @@ const TRANSLATIONS = {
       "Thanks, {{name}}! We'll call you within 10 minutes during business hours.",
     "error-phone": "Check the phone number.",
     "error-required": "Fill in name and phone, and accept the call.",
+  },
+  rating: {
+    label: "Rate this answer",
+    up: "Helpful answer",
+    down: "Unhelpful answer",
+    thanks: "Thanks for your feedback",
+    error: "Your rating could not be saved",
   },
 };
 

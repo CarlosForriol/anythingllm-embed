@@ -1,3 +1,5 @@
+import { attachRatingId } from "@/utils/rating";
+
 // For handling of synchronous chats that are not utilizing streaming or chat requests.
 export default function handleChat(
   chatResult,
@@ -15,6 +17,14 @@ export default function handleChat(
     close,
     errorMsg = null,
   } = chatResult;
+
+  // The server announces which locator rates the answer just stored (#160).
+  if (type === "leppiRating") {
+    const next = attachRatingId(_chatHistory, chatResult.ratingId);
+    _chatHistory.splice(0, _chatHistory.length, ...next);
+    setChatHistory([..._chatHistory]);
+    return;
+  }
 
   // Preserve the sentAt from the last message in the chat history
   const lastMessage = _chatHistory[_chatHistory.length - 1];

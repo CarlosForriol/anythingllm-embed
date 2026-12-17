@@ -33,6 +33,13 @@ const TRANSLATIONS = {
     "error-phone": "Check the phone number.",
     "error-required": "Fill in name and phone, and accept the call.",
   },
+  rating: {
+    label: "Rate this answer",
+    up: "Helpful answer",
+    down: "Unhelpful answer",
+    thanks: "Thanks for your feedback",
+    error: "Your rating could not be saved",
+  },
 };
 
 export default TRANSLATIONS;

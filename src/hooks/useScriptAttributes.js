@@ -39,6 +39,7 @@ const DEFAULT_SETTINGS = {
   windowWidth: null, // width of chat window in number:css-prefix
   textSize: null, // text size in px (number only)
   noHeader: null, // If set, hide the header above the chatbox
+  noRating: null, // If set, hide the thumbs under the answers (#160)
   language: "es", // language of chat interface
   sendMessageText: null, // override text for send message button
   resetChatText: null, // override text for reset chat button
