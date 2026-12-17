@@ -10,6 +10,8 @@ const TRANSLATIONS = {
     "ai-notice": "شما با یک دستیار هوش مصنوعی (AI) گفتگو می‌کنید. ممکن است اشتباه کند: اطلاعات مهم را بررسی کنید.",
     "ai-notice-label": "اطلاعیه هوش مصنوعی",
     "privacy-policy": "سیاست حفظ حریم خصوصی",
+    "could-not-respond": "Could not respond to message.",
+    "server-error": "Server error",
   },
   lead: {
     title: "We'll call you",

@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
+import { v4 } from "uuid";
 import { useTranslation } from "react-i18next";
 import { CheckCircle, Phone } from "@phosphor-icons/react";
 import { embedderSettings } from "@/main";
@@ -31,6 +32,8 @@ export default function LeadForm() {
   const sessionId = currentSessionId();
   const [sent, setSent] = useState(() => wasSent(sessionId));
   const [sending, setSending] = useState(false);
+  // Same id on every retry of this form, so a lost answer cannot store it twice.
+  const submissionId = useRef(v4());
   const [error, setError] = useState(null);
   const [form, setForm] = useState({
     name: "",
@@ -79,6 +82,7 @@ export default function LeadForm() {
         business: form.business.trim(),
         bestTime: form.bestTime,
         consent: form.consent,
+        submissionId: submissionId.current,
         summary,
         reply,
       });

@@ -10,6 +10,8 @@ const TRANSLATIONS = {
     "ai-notice": "Bir yapay zekâ (AI) asistanıyla konuşuyorsunuz. Hata yapabilir: önemli bilgileri kontrol edin.",
     "ai-notice-label": "Yapay zekâ bildirimi",
     "privacy-policy": "Gizlilik politikası",
+    "could-not-respond": "Could not respond to message.",
+    "server-error": "Server error",
   },
   lead: {
     title: "We'll call you",

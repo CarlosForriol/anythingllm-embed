@@ -10,13 +10,19 @@ const ChatService = {
         throw new Error("Invalid response from server");
       })
       .then((res) => {
-        return res.history.map((msg) => ({
+        const messages = res.history.map((msg) => ({
           ...msg,
           id: v4(),
           sender: msg.role === "user" ? "user" : "system",
           textResponse: msg.content,
           close: false,
         }));
+        // The history reply says whether this embed has a guided conversation,
+        // so an AI-only chat never waits for (or asks for) the flow.
+        Object.defineProperty(messages, "flowMode", {
+          value: res.flowMode ?? "ai",
+        });
+        return messages;
       })
       .catch((e) => {
         console.error(e);
@@ -47,7 +53,9 @@ const ChatService = {
   fetchFlow: async function (embedSettings) {
     const { embedId, baseApiUrl } = embedSettings;
     try {
-      const res = await fetch(`${baseApiUrl}/${embedId}/flow`);
+      const res = await fetch(`${baseApiUrl}/${embedId}/flow`, {
+        signal: AbortSignal.timeout(4000),
+      });
       if (!res.ok) return { mode: "ai" };
       const body = await res.json();
       if (!["flow", "hybrid"].includes(body?.mode) || !body.flow?.steps?.length)

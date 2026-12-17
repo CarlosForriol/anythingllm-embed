@@ -4,6 +4,7 @@ import renderMarkdown from "@/utils/chat/markdown";
 import { splitLeadMarker } from "@/utils/leadForm";
 import { embedderSettings } from "@/main";
 import { formatDate } from "@/utils/date";
+import { useTranslation } from "react-i18next";
 
 const ThinkingIndicator = ({ hasThought }) => {
   if (hasThought) {
@@ -49,6 +50,7 @@ const ThoughtBubble = ({ thought }) => {
 
 const PromptReply = forwardRef(
   ({ uuid, reply, pending, error, sources = [], sentAt }, ref) => {
+    const { t } = useTranslation();
     if (!reply && sources.length === 0 && !pending && !error) return null;
     if (error) console.error(`ANYTHING_LLM_CHAT_WIDGET_ERROR: ${error}`);
 
@@ -110,8 +112,8 @@ const PromptReply = forwardRef(
               <div className="allm-flex allm-gap-x-5">
                 <span className="allm-inline-block allm-p-2 allm-rounded-lg allm-bg-lex-danger-soft allm-text-lex-danger-ink">
                   <Warning className="allm-h-4 allm-w-4 allm-mb-1 allm-inline-block" />{" "}
-                  Could not respond to message.
-                  <span className="allm-text-xs">Server error</span>
+                  {t("chat.could-not-respond")}
+                  <span className="allm-text-xs">{t("chat.server-error")}</span>
                 </span>
               </div>
             </div>

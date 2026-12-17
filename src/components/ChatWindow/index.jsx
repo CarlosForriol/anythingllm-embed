@@ -10,14 +10,14 @@ import AiNotice from "../AiNotice";
 import useFlow from "@/hooks/useFlow";
 
 export default function ChatWindow({ closeChat, settings, sessionId }) {
-  const { chatHistory, setChatHistory, loading } = useChatHistory(
+  const { chatHistory, setChatHistory, loading, flowMode } = useChatHistory(
     settings,
     sessionId
   );
 
   // Guided conversation (#161); "ai" mode leaves the chat exactly as it was.
   const aiCountRef = useRef(0);
-  const flow = useFlow(settings, sessionId, aiCountRef);
+  const flow = useFlow(settings, sessionId, aiCountRef, flowMode);
   // The AI notice only appears where an AI can answer.
   const showAiNotice = !flow.loading && flow.mode !== "flow";
 

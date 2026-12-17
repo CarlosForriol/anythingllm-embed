@@ -10,6 +10,8 @@ const TRANSLATIONS = {
     "ai-notice": "Sie chatten mit einem KI-Assistenten (AI). Er kann sich irren: Prüfen Sie wichtige Informationen.",
     "ai-notice-label": "Hinweis zu künstlicher Intelligenz",
     "privacy-policy": "Datenschutzerklärung",
+    "could-not-respond": "Could not respond to message.",
+    "server-error": "Server error",
   },
   lead: {
     title: "We'll call you",

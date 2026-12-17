@@ -10,6 +10,8 @@ const TRANSLATIONS = {
     "ai-notice": "Stai parlando con un assistente IA. Può sbagliare: verifica le informazioni importanti.",
     "ai-notice-label": "Avviso di intelligenza artificiale",
     "privacy-policy": "Informativa sulla privacy",
+    "could-not-respond": "Could not respond to message.",
+    "server-error": "Server error",
   },
   lead: {
     title: "We'll call you",

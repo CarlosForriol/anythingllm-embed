@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 export default function useChatHistory(settings = null, sessionId = null) {
   const [loading, setLoading] = useState(true);
   const [messages, setMessages] = useState([]);
+  const [flowMode, setFlowMode] = useState(null);
 
   useEffect(() => {
     async function fetchChatHistory() {
@@ -13,15 +14,22 @@ export default function useChatHistory(settings = null, sessionId = null) {
           settings,
           sessionId
         );
+        setFlowMode(formattedMessages.flowMode ?? "ai");
         setMessages(formattedMessages);
         setLoading(false);
       } catch (error) {
         console.error("Error fetching historical chats:", error);
+        setFlowMode("ai");
         setLoading(false);
       }
     }
     fetchChatHistory();
   }, [sessionId, settings]);
 
-  return { chatHistory: messages, setChatHistory: setMessages, loading };
+  return {
+    chatHistory: messages,
+    setChatHistory: setMessages,
+    loading,
+    flowMode,
+  };
 }

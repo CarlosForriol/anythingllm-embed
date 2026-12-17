@@ -5,6 +5,7 @@ import DOMPurify from "@/utils/chat/purify";
 import { embedderSettings } from "@/main";
 import { v4 } from "uuid";
 import { formatDate } from "@/utils/date";
+import { useTranslation } from "react-i18next";
 import { splitLeadMarker } from "@/utils/leadForm";
 import LeadForm from "../LeadForm";
 
@@ -50,6 +51,7 @@ const HistoricalMessage = forwardRef(
     },
     ref
   ) => {
+    const { t } = useTranslation();
     const textSize = !!embedderSettings.settings.textSize
       ? `allm-text-[${embedderSettings.settings.textSize}px]`
       : "allm-text-sm";
@@ -92,10 +94,10 @@ const HistoricalMessage = forwardRef(
                 <div className="allm-p-2 allm-rounded-lg allm-bg-lex-danger-soft allm-text-lex-danger-ink">
                   <span className="allm-inline-block">
                     <Warning className="allm-h-4 allm-w-4 allm-mb-1 allm-inline-block" />{" "}
-                    Could not respond to message.
+                    {t("chat.could-not-respond")}
                   </span>
                   <p className="allm-text-xs allm-font-mono allm-mt-2 allm-border-l-2 allm-border-lex-danger-ink allm-pl-2 allm-bg-lex-danger allm-p-2 allm-rounded-sm">
-                    {errorMsg || "Server error"}
+                    {errorMsg || t("chat.server-error")}
                   </p>
                 </div>
               ) : (

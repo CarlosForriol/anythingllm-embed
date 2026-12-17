@@ -9,6 +9,8 @@ const TRANSLATIONS = {
     "ai-notice": "Jūs kalbatės su DI (AI) asistentu. Jis gali klysti: patikrinkite svarbią informaciją.",
     "ai-notice-label": "Pranešimas apie dirbtinį intelektą",
     "privacy-policy": "Privatumo politika",
+    "could-not-respond": "Could not respond to message.",
+    "server-error": "Server error",
   },
   lead: {
     title: "We'll call you",

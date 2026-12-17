@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { v4 } from "uuid";
 import ChatService from "@/models/chatService";
 import {
   startRun,
@@ -42,11 +43,14 @@ function writeStored(key, value) {
  * contact once, at the end. `mode` is "ai" when the embed has no flow, so
  * everything else behaves exactly as before.
  */
-export default function useFlow(settings, sessionId, aiCountRef) {
+export default function useFlow(settings, sessionId, aiCountRef, flowMode) {
   // Where in the AI conversation a flow message goes (see mergeFlow).
   const at = () => aiCountRef?.current ?? 0;
   const { embedId } = settings;
   const [config, setConfig] = useState({ loading: true, mode: "ai" });
+  // One id per attempt to save the contact: a retry after a lost answer
+  // cannot store it twice.
+  const submissionRef = useRef(v4());
   const [run, setRun] = useState(null);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState(null);
@@ -54,7 +58,12 @@ export default function useFlow(settings, sessionId, aiCountRef) {
   const key = storageKey(embedId, sessionId);
 
   useEffect(() => {
-    if (!sessionId) return;
+    if (!sessionId || flowMode === null || flowMode === undefined) return;
+    // The history already told us: no flow, nothing to load.
+    if (flowMode === "ai") {
+      setConfig({ loading: false, mode: "ai" });
+      return;
+    }
     let cancelled = false;
     ChatService.fetchFlow(settings).then((body) => {
       if (cancelled) return;
@@ -71,7 +80,7 @@ export default function useFlow(settings, sessionId, aiCountRef) {
     return () => {
       cancelled = true;
     };
-  }, [embedId, sessionId]);
+  }, [embedId, sessionId, flowMode]);
 
   // Keep the run for a reload; once it is over only a marker stays.
   useEffect(() => {
@@ -99,6 +108,7 @@ export default function useFlow(settings, sessionId, aiCountRef) {
     ChatService.submitLead(settings, sessionId, {
       ...payload.lead,
       consent: true,
+      submissionId: submissionRef.current,
       flow: { version: config.version, answers: payload.answers },
     })
       .then(() => setRun((prev) => (prev ? finish(flow, prev, at()) : prev)))
@@ -113,6 +123,7 @@ export default function useFlow(settings, sessionId, aiCountRef) {
     (stamp) => {
       if (!config.flow) return;
       setError(null);
+      submissionRef.current = v4();
       setRun(startRun(config.flow, typeof stamp === "number" ? stamp : at()));
     },
     [config.flow],
