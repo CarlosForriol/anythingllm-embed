@@ -7,7 +7,8 @@ const TRANSLATIONS = {
     "message-copied": "복사되었습니다!",
     "session-id": "세션 ID",
     "email-support": "이메일 지원",
-    "ai-notice": "AI 어시스턴트와 대화하고 있습니다. 오류가 있을 수 있으니 중요한 정보는 확인하세요.",
+    "ai-notice":
+      "AI 어시스턴트와 대화하고 있습니다. 오류가 있을 수 있으니 중요한 정보는 확인하세요.",
     "ai-notice-label": "인공지능 안내",
     "privacy-policy": "개인정보 처리방침",
     "could-not-respond": "Could not respond to message.",
@@ -58,6 +59,13 @@ const TRANSLATIONS = {
     "error-email": "Check the email address.",
     "error-business": "Check the answer.",
     "error-text": "Check the answer (500 characters at most).",
+  },
+  rating: {
+    label: "Rate this answer",
+    up: "Helpful answer",
+    down: "Unhelpful answer",
+    thanks: "Thanks for your feedback",
+    error: "Your rating could not be saved",
   },
 };
 

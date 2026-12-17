@@ -113,6 +113,8 @@ export default function ChatHistory({
               error={props.error}
               errorMsg={props.errorMsg}
               allowLeadForm={index === leadFormIndex}
+              ratingId={props.ratingId}
+              rating={props.rating}
             />
           );
         })}

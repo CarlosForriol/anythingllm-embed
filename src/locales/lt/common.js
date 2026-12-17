@@ -6,7 +6,8 @@ const TRANSLATIONS = {
     "message-copied": "Nukopijuota!",
     "session-id": "Sesijos ID",
     "email-support": "Pagalba el. paštu",
-    "ai-notice": "Jūs kalbatės su DI (AI) asistentu. Jis gali klysti: patikrinkite svarbią informaciją.",
+    "ai-notice":
+      "Jūs kalbatės su DI (AI) asistentu. Jis gali klysti: patikrinkite svarbią informaciją.",
     "ai-notice-label": "Pranešimas apie dirbtinį intelektą",
     "privacy-policy": "Privatumo politika",
     "could-not-respond": "Could not respond to message.",
@@ -57,6 +58,13 @@ const TRANSLATIONS = {
     "error-email": "Check the email address.",
     "error-business": "Check the answer.",
     "error-text": "Check the answer (500 characters at most).",
+  },
+  rating: {
+    label: "Rate this answer",
+    up: "Helpful answer",
+    down: "Unhelpful answer",
+    thanks: "Thanks for your feedback",
+    error: "Your rating could not be saved",
   },
 };
 

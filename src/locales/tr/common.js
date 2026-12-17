@@ -7,7 +7,8 @@ const TRANSLATIONS = {
     "message-copied": "Kopyalandı!",
     "session-id": "Oturum Kimliği",
     "email-support": "E-posta desteği",
-    "ai-notice": "Bir yapay zekâ (AI) asistanıyla konuşuyorsunuz. Hata yapabilir: önemli bilgileri kontrol edin.",
+    "ai-notice":
+      "Bir yapay zekâ (AI) asistanıyla konuşuyorsunuz. Hata yapabilir: önemli bilgileri kontrol edin.",
     "ai-notice-label": "Yapay zekâ bildirimi",
     "privacy-policy": "Gizlilik politikası",
     "could-not-respond": "Could not respond to message.",
@@ -58,6 +59,13 @@ const TRANSLATIONS = {
     "error-email": "Check the email address.",
     "error-business": "Check the answer.",
     "error-text": "Check the answer (500 characters at most).",
+  },
+  rating: {
+    label: "Rate this answer",
+    up: "Helpful answer",
+    down: "Unhelpful answer",
+    thanks: "Thanks for your feedback",
+    error: "Your rating could not be saved",
   },
 };
 

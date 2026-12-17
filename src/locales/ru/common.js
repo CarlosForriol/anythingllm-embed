@@ -7,7 +7,8 @@ const TRANSLATIONS = {
     "message-copied": "Скопировано!",
     "session-id": "ID сессии",
     "email-support": "Поддержка по email",
-    "ai-notice": "Вы общаетесь с ИИ-ассистентом (AI). Он может ошибаться: проверяйте важную информацию.",
+    "ai-notice":
+      "Вы общаетесь с ИИ-ассистентом (AI). Он может ошибаться: проверяйте важную информацию.",
     "ai-notice-label": "Уведомление об искусственном интеллекте",
     "privacy-policy": "Политика конфиденциальности",
     "could-not-respond": "Could not respond to message.",
@@ -58,6 +59,13 @@ const TRANSLATIONS = {
     "error-email": "Check the email address.",
     "error-business": "Check the answer.",
     "error-text": "Check the answer (500 characters at most).",
+  },
+  rating: {
+    label: "Rate this answer",
+    up: "Helpful answer",
+    down: "Unhelpful answer",
+    thanks: "Thanks for your feedback",
+    error: "Your rating could not be saved",
   },
 };
 
