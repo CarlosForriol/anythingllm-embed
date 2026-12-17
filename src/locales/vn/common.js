@@ -7,7 +7,8 @@ const TRANSLATIONS = {
     "message-copied": "Đã sao chép!",
     "session-id": "ID phiên",
     "email-support": "Hỗ trợ qua email",
-    "ai-notice": "Bạn đang trò chuyện với trợ lý AI. Trợ lý có thể sai: hãy kiểm tra thông tin quan trọng.",
+    "ai-notice":
+      "Bạn đang trò chuyện với trợ lý AI. Trợ lý có thể sai: hãy kiểm tra thông tin quan trọng.",
     "ai-notice-label": "Thông báo về trí tuệ nhân tạo",
     "privacy-policy": "Chính sách quyền riêng tư",
     "could-not-respond": "Could not respond to message.",
@@ -57,6 +58,13 @@ const TRANSLATIONS = {
     "error-email": "Check the email address.",
     "error-business": "Check the answer.",
     "error-text": "Check the answer (500 characters at most).",
+  },
+  rating: {
+    label: "Rate this answer",
+    up: "Helpful answer",
+    down: "Unhelpful answer",
+    thanks: "Thanks for your feedback",
+    error: "Your rating could not be saved",
   },
 };
 

@@ -7,7 +7,8 @@ const TRANSLATIONS = {
     "message-copied": "Gekopieerd!",
     "session-id": "Sessie-ID",
     "email-support": "E-mailondersteuning",
-    "ai-notice": "Je praat met een AI-assistent. Die kan zich vergissen: controleer belangrijke informatie.",
+    "ai-notice":
+      "Je praat met een AI-assistent. Die kan zich vergissen: controleer belangrijke informatie.",
     "ai-notice-label": "Melding over kunstmatige intelligentie",
     "privacy-policy": "Privacybeleid",
     "could-not-respond": "Could not respond to message.",
@@ -57,6 +58,13 @@ const TRANSLATIONS = {
     "error-email": "Check the email address.",
     "error-business": "Check the answer.",
     "error-text": "Check the answer (500 characters at most).",
+  },
+  rating: {
+    label: "Beoordeel dit antwoord",
+    up: "Nuttig antwoord",
+    down: "Niet nuttig antwoord",
+    thanks: "Bedankt voor je beoordeling",
+    error: "Je beoordeling kon niet worden opgeslagen",
   },
 };
 

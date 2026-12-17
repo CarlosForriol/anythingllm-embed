@@ -8,6 +8,8 @@ import { formatDate } from "@/utils/date";
 import { useTranslation } from "react-i18next";
 import { splitLeadMarker } from "@/utils/leadForm";
 import LeadForm from "../LeadForm";
+import Rating from "@/components/Rating";
+import { canRate } from "@/utils/rating";
 
 const ThoughtBubble = ({ thought }) => {
   const [isExpanded, setIsExpanded] = useState(false);
@@ -48,6 +50,8 @@ const HistoricalMessage = forwardRef(
       errorMsg = null,
       sentAt,
       allowLeadForm = true,
+      ratingId = null,
+      rating = null,
     },
     ref
   ) => {
@@ -118,6 +122,13 @@ const HistoricalMessage = forwardRef(
             </div>
           </div>
         </div>
+
+        {canRate({
+          role,
+          error,
+          ratingId,
+          noRating: embedderSettings.settings.noRating,
+        }) && <Rating ratingId={ratingId} initial={rating} />}
 
         {showLeadForm && <LeadForm />}
 

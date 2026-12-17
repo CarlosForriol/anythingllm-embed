@@ -7,7 +7,8 @@ const TRANSLATIONS = {
     "message-copied": "Kopiert!",
     "session-id": "Sitzung ID",
     "email-support": "EMail Support",
-    "ai-notice": "Sie chatten mit einem KI-Assistenten (AI). Er kann sich irren: Prüfen Sie wichtige Informationen.",
+    "ai-notice":
+      "Sie chatten mit einem KI-Assistenten (AI). Er kann sich irren: Prüfen Sie wichtige Informationen.",
     "ai-notice-label": "Hinweis zu künstlicher Intelligenz",
     "privacy-policy": "Datenschutzerklärung",
     "could-not-respond": "Could not respond to message.",
@@ -57,6 +58,13 @@ const TRANSLATIONS = {
     "error-email": "Check the email address.",
     "error-business": "Check the answer.",
     "error-text": "Check the answer (500 characters at most).",
+  },
+  rating: {
+    label: "Diese Antwort bewerten",
+    up: "Hilfreiche Antwort",
+    down: "Nicht hilfreiche Antwort",
+    thanks: "Danke für Ihre Bewertung",
+    error: "Ihre Bewertung konnte nicht gespeichert werden",
   },
 };
 

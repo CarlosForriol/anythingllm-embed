@@ -7,7 +7,8 @@ const TRANSLATIONS = {
     "message-copied": "Kopieret!",
     "session-id": "Sessions-id",
     "email-support": "E-mail support",
-    "ai-notice": "Du chatter med en AI-assistent. Den kan tage fejl: tjek vigtige oplysninger.",
+    "ai-notice":
+      "Du chatter med en AI-assistent. Den kan tage fejl: tjek vigtige oplysninger.",
     "ai-notice-label": "Meddelelse om kunstig intelligens",
     "privacy-policy": "Privatlivspolitik",
     "could-not-respond": "Could not respond to message.",
@@ -57,6 +58,13 @@ const TRANSLATIONS = {
     "error-email": "Check the email address.",
     "error-business": "Check the answer.",
     "error-text": "Check the answer (500 characters at most).",
+  },
+  rating: {
+    label: "Rate this answer",
+    up: "Helpful answer",
+    down: "Unhelpful answer",
+    thanks: "Thanks for your feedback",
+    error: "Your rating could not be saved",
   },
 };
 

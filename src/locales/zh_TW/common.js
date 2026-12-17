@@ -58,6 +58,13 @@ const TRANSLATIONS = {
     "error-business": "Check the answer.",
     "error-text": "Check the answer (500 characters at most).",
   },
+  rating: {
+    label: "Rate this answer",
+    up: "Helpful answer",
+    down: "Unhelpful answer",
+    thanks: "Thanks for your feedback",
+    error: "Your rating could not be saved",
+  },
 };
 
 export default TRANSLATIONS;
