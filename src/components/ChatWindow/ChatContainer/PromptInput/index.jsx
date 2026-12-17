@@ -55,7 +55,7 @@ export default function PromptInput({
         className="allm-flex allm-flex-col allm-gap-y-1 allm-rounded-t-lg allm-w-full allm-items-center allm-justify-center"
       >
         <div className="allm-flex allm-items-center allm-w-full">
-          <div className="allm-bg-lex-window allm-flex allm-flex-col allm-px-3 allm-pt-3 allm-overflow-hidden allm-w-full">
+          <div className="allm-box-border allm-bg-lex-window allm-flex allm-flex-col allm-px-3 allm-pt-3 allm-overflow-hidden allm-w-full">
             <div className="allm-border allm-border-lex-input-border allm-bg-lex-input allm-flex allm-items-center allm-w-full allm-min-h-[52px] allm-rounded-[26px] allm-pl-2 allm-pr-[6px]">
               <textarea
                 ref={textareaRef}

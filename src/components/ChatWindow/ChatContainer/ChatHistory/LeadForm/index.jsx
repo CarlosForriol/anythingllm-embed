@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { CheckCircle, Phone } from "@phosphor-icons/react";
 import { embedderSettings } from "@/main";
 import ChatService from "@/models/chatService";
+import { OFFSCREEN } from "@/utils/antibot";
 import { LEAD_SUBMITTED_EVENT, leadSentStorageKey } from "@/utils/leadForm";
 
 function currentSessionId() {
@@ -41,6 +42,7 @@ export default function LeadForm() {
     business: "",
     bestTime: "morning",
     consent: false,
+    website: "",
   });
 
   const update = (field) => (event) => {
@@ -83,6 +85,7 @@ export default function LeadForm() {
         bestTime: form.bestTime,
         consent: form.consent,
         submissionId: submissionId.current,
+        website: form.website,
         summary,
         reply,
       });
@@ -157,6 +160,16 @@ export default function LeadForm() {
         value={form.business}
         onChange={update("business")}
         maxLength={120}
+      />
+      <input
+        name="website"
+        type="text"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        value={form.website}
+        onChange={update("website")}
+        style={OFFSCREEN}
       />
       <div className="allm-flex allm-items-center allm-gap-x-2 allm-text-xs allm-text-lex-ink-muted">
         <span>{t("lead.best-time")}</span>

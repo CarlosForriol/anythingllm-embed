@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { embedderSettings } from "@/main";
+import { honeypot, OFFSCREEN } from "@/utils/antibot";
 import { currentStep, awaiting, canGoBack, safeUrl } from "@/flow/runtime";
 
 const pill =
@@ -146,6 +147,18 @@ function FieldForm({ step, flow, hybrid, busy, labelId }) {
           {...inputProps}
         />
       )}
+      <input
+        name="website"
+        type="text"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        defaultValue=""
+        onChange={(e) => {
+          honeypot.value = e.target.value;
+        }}
+        style={OFFSCREEN}
+      />
       {problem && (
         <p
           role="alert"
