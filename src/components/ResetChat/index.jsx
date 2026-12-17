@@ -1,5 +1,6 @@
 import ChatService from "@/models/chatService";
 import { useTranslation } from "react-i18next";
+import { FLOW_RESET_EVENT } from "@/hooks/useFlow";
 
 export default function ResetChat({
   setChatHistory,
@@ -12,6 +13,7 @@ export default function ResetChat({
   const handleChatReset = async () => {
     await ChatService.resetEmbedChatSession(settings, sessionId);
     setChatHistory([]);
+    window.dispatchEvent(new CustomEvent(FLOW_RESET_EVENT));
   };
 
   return (

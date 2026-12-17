@@ -6,8 +6,13 @@ import { ArrowDown, CircleNotch } from "@phosphor-icons/react";
 import { embedderSettings } from "@/main";
 import debounce from "lodash.debounce";
 import { SEND_TEXT_EVENT } from "..";
+import { FlowBubble } from "@/components/FlowStep";
 
-export default function ChatHistory({ settings = {}, history = [] }) {
+export default function ChatHistory({
+  settings = {},
+  history = [],
+  flowControls = null,
+}) {
   const replyRef = useRef(null);
   const [isAtBottom, setIsAtBottom] = useState(true);
   const chatHistoryRef = useRef(null);
@@ -47,7 +52,7 @@ export default function ChatHistory({ settings = {}, history = [] }) {
     }
   };
 
-  if (history.length === 0) {
+  if (history.length === 0 && !flowControls) {
     return (
       <div className="allm-h-full allm-overflow-y-auto allm-px-2 allm-py-4 allm-flex allm-flex-col allm-justify-start allm-no-scroll">
         <div className="allm-flex allm-h-full allm-flex-col allm-items-center allm-justify-center">
@@ -75,6 +80,7 @@ export default function ChatHistory({ settings = {}, history = [] }) {
     >
       <div className="allm-flex allm-flex-col allm-gap-y-4">
         {history.map((props, index) => {
+          if (props.flow) return <FlowBubble key={`flow-${index}`} item={props} />;
           const isLastMessage = index === history.length - 1;
           const isLastBotReply =
             index === history.length - 1 && props.role === "assistant";
@@ -110,6 +116,7 @@ export default function ChatHistory({ settings = {}, history = [] }) {
             />
           );
         })}
+        {flowControls}
       </div>
       {!isAtBottom && (
         <div className="allm-fixed allm-bottom-[10rem] allm-right-[50px] allm-z-50 allm-cursor-pointer allm-animate-pulse">

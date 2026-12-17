@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import ChatWindowHeader from "./Header";
 import SessionId from "../SessionId";
 import useChatHistory from "@/hooks/chat/useChatHistory";
@@ -6,6 +7,7 @@ import Sponsor from "../Sponsor";
 import { ChatHistoryLoading } from "./ChatContainer/ChatHistory";
 import ResetChat from "../ResetChat";
 import AiNotice from "../AiNotice";
+import useFlow from "@/hooks/useFlow";
 
 export default function ChatWindow({ closeChat, settings, sessionId }) {
   const { chatHistory, setChatHistory, loading } = useChatHistory(
@@ -13,7 +15,13 @@ export default function ChatWindow({ closeChat, settings, sessionId }) {
     sessionId
   );
 
-  if (loading) {
+  // Guided conversation (#161); "ai" mode leaves the chat exactly as it was.
+  const aiCountRef = useRef(0);
+  const flow = useFlow(settings, sessionId, aiCountRef);
+  // The AI notice only appears where an AI can answer.
+  const showAiNotice = !flow.loading && flow.mode !== "flow";
+
+  if (loading || flow.loading) {
     return (
       <div className="allm-flex allm-flex-col allm-h-full">
         <ChatWindowHeader
@@ -23,7 +31,7 @@ export default function ChatWindow({ closeChat, settings, sessionId }) {
           closeChat={closeChat}
           setChatHistory={setChatHistory}
         />
-        <AiNotice settings={settings} />
+        {showAiNotice && <AiNotice settings={settings} />}
         <ChatHistoryLoading />
         <div className="allm-pt-4 allm-pb-2 allm-h-fit allm-gap-y-1">
           <SessionId />
@@ -46,12 +54,14 @@ export default function ChatWindow({ closeChat, settings, sessionId }) {
           setChatHistory={setChatHistory}
         />
       )}
-      <AiNotice settings={settings} />
+      {showAiNotice && <AiNotice settings={settings} />}
       <div className="allm-flex-grow allm-overflow-y-auto allm-bg-lex-body">
         <ChatContainer
           sessionId={sessionId}
           settings={settings}
           knownHistory={chatHistory}
+          flow={flow}
+          aiCountRef={aiCountRef}
         />
       </div>
       <div className="allm-pt-1 allm-pb-3 allm-h-fit allm-flex allm-flex-col allm-gap-y-1 allm-z-10 allm-bg-lex-window">

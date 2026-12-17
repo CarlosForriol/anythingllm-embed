@@ -1,19 +1,32 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import ChatHistory from "./ChatHistory";
 import PromptInput from "./PromptInput";
 import handleChat from "@/utils/chat";
 import ChatService from "@/models/chatService";
 import { LEAD_SUBMITTED_EVENT } from "@/utils/leadForm";
+import { FlowControls } from "@/components/FlowStep";
+import { mergeFlow } from "@/flow/merge";
 export const SEND_TEXT_EVENT = "anythingllm-embed-send-prompt";
 
 export default function ChatContainer({
   sessionId,
   settings,
   knownHistory = [],
+  flow = null,
+  aiCountRef = null,
 }) {
   const [message, setMessage] = useState("");
   const [loadingResponse, setLoadingResponse] = useState(false);
   const [chatHistory, setChatHistory] = useState(knownHistory);
+
+  // Guided conversation (#161): its messages join the chat in order, and its
+  // pending question is offered under the last message.
+  const flowOn = Boolean(flow && flow.mode !== "ai" && flow.run);
+  if (aiCountRef) aiCountRef.current = chatHistory.length;
+  const shownHistory = useMemo(
+    () => (flowOn ? mergeFlow(chatHistory, flow.run.transcript) : chatHistory),
+    [chatHistory, flowOn, flow?.run?.transcript]
+  );
 
   // Resync history if the ref to known history changes
   // eg: cleared.
@@ -153,18 +166,33 @@ export default function ChatContainer({
   return (
     <div className="allm-h-full allm-w-full allm-flex allm-flex-col">
       <div className="allm-flex-1 allm-min-h-0 allm-mb-8">
-        <ChatHistory settings={settings} history={chatHistory} />
-      </div>
-      <div className="allm-flex-shrink-0 allm-mt-auto">
-        <PromptInput
+        <ChatHistory
           settings={settings}
-          message={message}
-          submit={handleSubmit}
-          onChange={handleMessageChange}
-          inputDisabled={loadingResponse}
-          buttonDisabled={loadingResponse}
+          history={shownHistory}
+          flowControls={
+            flowOn ? (
+              <FlowControls
+                flow={flow}
+                settings={settings}
+                busy={loadingResponse}
+              />
+            ) : null
+          }
         />
       </div>
+      {/* No free text box in a conversation without AI. */}
+      {flow?.mode !== "flow" && (
+        <div className="allm-flex-shrink-0 allm-mt-auto">
+          <PromptInput
+            settings={settings}
+            message={message}
+            submit={handleSubmit}
+            onChange={handleMessageChange}
+            inputDisabled={loadingResponse}
+            buttonDisabled={loadingResponse}
+          />
+        </div>
+      )}
     </div>
   );
 }

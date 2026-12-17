@@ -42,6 +42,21 @@ const ChatService = {
     if (!res.ok) throw new Error(body.error || "No se pudo enviar.");
     return body;
   },
+  // Guided conversation (#161): the published flow, which the widget then runs
+  // on its own. Any failure means "no flow": the chat works as it always did.
+  fetchFlow: async function (embedSettings) {
+    const { embedId, baseApiUrl } = embedSettings;
+    try {
+      const res = await fetch(`${baseApiUrl}/${embedId}/flow`);
+      if (!res.ok) return { mode: "ai" };
+      const body = await res.json();
+      if (!["flow", "hybrid"].includes(body?.mode) || !body.flow?.steps?.length)
+        return { mode: "ai" };
+      return body;
+    } catch {
+      return { mode: "ai" };
+    }
+  },
   streamChat: async function (sessionId, embedSettings, message, handleChat) {
     const { baseApiUrl, embedId, username } = embedSettings;
     const overrides = {
