@@ -8,11 +8,14 @@ import { ChatHistoryLoading } from "./ChatContainer/ChatHistory";
 import ResetChat from "../ResetChat";
 import AiNotice from "../AiNotice";
 import useFlow from "@/hooks/useFlow";
+import { registerSlot } from "@/utils/antibot";
+import { useTranslation } from "react-i18next";
 
 export default function ChatWindow({ closeChat, settings, sessionId }) {
+  const { t } = useTranslation();
   const { chatHistory, setChatHistory, loading, flowMode } = useChatHistory(
     settings,
-    sessionId
+    sessionId,
   );
 
   // Guided conversation (#161); "ai" mode leaves the chat exactly as it was.
@@ -44,7 +47,12 @@ export default function ChatWindow({ closeChat, settings, sessionId }) {
   setEventDelegatorForCodeSnippets();
 
   return (
-    <div className="allm-flex allm-flex-col allm-h-full">
+    <div className="allm-flex allm-flex-col allm-h-full allm-relative">
+      {/* Where the Turnstile check shows if Cloudflare needs the person. */}
+      <div
+        ref={(el) => registerSlot(el, t("chat.antibot-title"))}
+        style={{ display: "none" }}
+      />
       {!settings.noHeader && (
         <ChatWindowHeader
           sessionId={sessionId}
@@ -86,7 +94,7 @@ function copyCodeSnippet(uuid) {
 
   const markdown =
     target.parentElement?.parentElement?.querySelector(
-      "pre:first-of-type"
+      "pre:first-of-type",
     )?.innerText;
   if (!markdown) return false;
 

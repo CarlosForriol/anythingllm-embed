@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { CheckCircle, Phone } from "@phosphor-icons/react";
 import { embedderSettings } from "@/main";
 import ChatService from "@/models/chatService";
-import { OFFSCREEN } from "@/utils/antibot";
+import { HONEYPOT_ATTRS, HONEYPOT_FIELD, OFFSCREEN } from "@/utils/antibot";
 import { LEAD_SUBMITTED_EVENT, leadSentStorageKey } from "@/utils/leadForm";
 
 function currentSessionId() {
@@ -42,7 +42,7 @@ export default function LeadForm() {
     business: "",
     bestTime: "morning",
     consent: false,
-    website: "",
+    trap: "",
   });
 
   const update = (field) => (event) => {
@@ -85,7 +85,7 @@ export default function LeadForm() {
         bestTime: form.bestTime,
         consent: form.consent,
         submissionId: submissionId.current,
-        website: form.website,
+        ...(form.trap ? { [HONEYPOT_FIELD]: form.trap } : {}),
         summary,
         reply,
       });
@@ -162,13 +162,9 @@ export default function LeadForm() {
         maxLength={120}
       />
       <input
-        name="website"
-        type="text"
-        tabIndex={-1}
-        autoComplete="off"
-        aria-hidden="true"
-        value={form.website}
-        onChange={update("website")}
+        {...HONEYPOT_ATTRS}
+        value={form.trap}
+        onChange={update("trap")}
         style={OFFSCREEN}
       />
       <div className="allm-flex allm-items-center allm-gap-x-2 allm-text-xs allm-text-lex-ink-muted">

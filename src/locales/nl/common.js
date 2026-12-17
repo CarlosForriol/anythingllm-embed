@@ -12,6 +12,7 @@ const TRANSLATIONS = {
     "privacy-policy": "Privacybeleid",
     "could-not-respond": "Could not respond to message.",
     "server-error": "Server error",
+    "antibot-title": "Security check",
   },
   lead: {
     title: "We'll call you",

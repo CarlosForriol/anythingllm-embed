@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { embedderSettings } from "@/main";
-import { honeypot, OFFSCREEN } from "@/utils/antibot";
+import { honeypot, HONEYPOT_ATTRS, OFFSCREEN } from "@/utils/antibot";
 import { currentStep, awaiting, canGoBack, safeUrl } from "@/flow/runtime";
 
 const pill =
@@ -148,11 +148,7 @@ function FieldForm({ step, flow, hybrid, busy, labelId }) {
         />
       )}
       <input
-        name="website"
-        type="text"
-        tabIndex={-1}
-        autoComplete="off"
-        aria-hidden="true"
+        {...HONEYPOT_ATTRS}
         defaultValue=""
         onChange={(e) => {
           honeypot.value = e.target.value;
