@@ -41,6 +41,9 @@
   --lex-button-bg: #2b45d6;
   --lex-button-ink: #ffffff;
 
+  /* outlined choice chips of the guided flow: the button color as text */
+  --lex-choice: var(--lex-button-bg);
+
   /* prompt input: filled pill, no border */
   --lex-input-bg: #f4f4f6;
   --lex-input-border: transparent;
@@ -91,6 +94,9 @@
   /* open button */
   --lex-button-bg: #2b45d6;
   --lex-button-ink: #ffffff;
+
+  /* outlined choice chips: lightened so the brand color keeps contrast on dark */
+  --lex-choice: color-mix(in srgb, var(--lex-button-bg) 55%, #ffffff);
 
   /* prompt input */
   --lex-input-bg: #31353a;
