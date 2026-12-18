@@ -3,8 +3,11 @@ import { useTranslation } from "react-i18next";
 import { embedderSettings } from "@/main";
 import { currentStep, awaiting, canGoBack, safeUrl } from "@/flow/runtime";
 
+// Choice chips: outlined in the brand button color so they read as tappable
+// and never as another message bubble. Hover/focus fills with the button
+// color and its own ink color (the embed settings keep that pair legible).
 const pill =
-  "allm-border-none allm-cursor-pointer allm-font-sans allm-px-[14px] allm-py-2 allm-min-h-[44px] allm-rounded-full allm-bg-lex-window allm-text-lex-ink allm-text-[13px] allm-font-semibold allm-text-left allm-shadow-[inset_0_0_0_1px_var(--lex-line)] hover:allm-bg-lex-surface-hover disabled:allm-opacity-50 disabled:allm-cursor-default";
+  "allm-cursor-pointer allm-font-sans allm-px-3 allm-py-[6px] allm-min-h-[40px] allm-rounded-full allm-bg-transparent allm-border allm-border-solid allm-border-[color:var(--lex-choice)] allm-text-[color:var(--lex-choice)] allm-text-[13px] allm-font-semibold allm-text-left allm-transition-colors hover:allm-bg-lex-button hover:allm-border-lex-button hover:allm-text-lex-button-ink focus-visible:allm-bg-lex-button focus-visible:allm-text-lex-button-ink focus-visible:allm-outline focus-visible:allm-outline-2 focus-visible:allm-outline-offset-2 focus-visible:allm-outline-[color:var(--lex-choice)] disabled:allm-opacity-50 disabled:allm-cursor-default disabled:hover:allm-bg-transparent disabled:hover:allm-text-[color:var(--lex-choice)] disabled:hover:allm-border-[color:var(--lex-choice)]";
 const primary =
   "allm-border-none allm-cursor-pointer allm-font-sans allm-px-[16px] allm-py-2 allm-min-h-[44px] allm-rounded-full allm-bg-lex-button allm-text-lex-button-ink allm-text-[13px] allm-font-semibold hover:allm-opacity-90 disabled:allm-opacity-50 disabled:allm-cursor-default";
 const linkButton =
@@ -288,7 +291,7 @@ export function FlowControls({ flow, settings, busy = false }) {
           tabIndex={-1}
           role="group"
           aria-labelledby={labelId}
-          className="allm-flex allm-flex-wrap allm-gap-2 allm-mx-[12px] focus:allm-outline-none"
+          className="allm-flex allm-flex-wrap allm-gap-2 allm-mt-1 allm-mx-[12px] focus:allm-outline-none"
         >
           {step.options.map((option) => (
             <button
