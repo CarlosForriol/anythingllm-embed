@@ -272,6 +272,7 @@ export function fromStorable(flow, stored, flowVersion, at = 0) {
     const end = stepById(flow, stored.endId);
     return {
       ...startRun(flow, at),
+      endId: end ? end.id : undefined,
       transcript: end
         ? [
             {

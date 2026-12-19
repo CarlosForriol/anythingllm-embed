@@ -14,6 +14,7 @@ export default function ChatContainer({
   knownHistory = [],
   flow = null,
   aiCountRef = null,
+  booking = null,
 }) {
   const [message, setMessage] = useState("");
   const [loadingResponse, setLoadingResponse] = useState(false);
@@ -174,6 +175,8 @@ export default function ChatContainer({
               <FlowControls
                 flow={flow}
                 settings={settings}
+                sessionId={sessionId}
+                booking={booking}
                 busy={loadingResponse}
               />
             ) : null

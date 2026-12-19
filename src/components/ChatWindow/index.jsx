@@ -8,12 +8,15 @@ import { ChatHistoryLoading } from "./ChatContainer/ChatHistory";
 import ResetChat from "../ResetChat";
 import AiNotice from "../AiNotice";
 import useFlow from "@/hooks/useFlow";
+import BookingButton from "../BookingButton";
+import { stepById } from "@/flow/runtime";
 import { registerSlot } from "@/utils/antibot";
 import { useTranslation } from "react-i18next";
 
 export default function ChatWindow({ closeChat, settings, sessionId }) {
   const { t } = useTranslation();
-  const { chatHistory, setChatHistory, loading, flowMode } = useChatHistory(
+  const { chatHistory, setChatHistory, loading, flowMode, booking } =
+    useChatHistory(
     settings,
     sessionId,
   );
@@ -23,6 +26,12 @@ export default function ChatWindow({ closeChat, settings, sessionId }) {
   const flow = useFlow(settings, sessionId, aiCountRef, flowMode);
   // The AI notice only appears where an AI can answer.
   const showAiNotice = !flow.loading && flow.mode !== "flow";
+  // A guided conversation that ends offering the booking shows its own button.
+  const endOffersBooking = Boolean(
+    flow.run?.done &&
+      flow.flow &&
+      stepById(flow.flow, flow.run.endId)?.booking,
+  );
 
   if (loading || flow.loading) {
     return (
@@ -70,9 +79,19 @@ export default function ChatWindow({ closeChat, settings, sessionId }) {
           knownHistory={chatHistory}
           flow={flow}
           aiCountRef={aiCountRef}
+          booking={booking}
         />
       </div>
       <div className="allm-pt-1 allm-pb-3 allm-h-fit allm-flex allm-flex-col allm-gap-y-1 allm-z-10 allm-bg-lex-window">
+        {booking && !endOffersBooking && (
+          <div className="allm-flex allm-justify-center allm-pb-1">
+            <BookingButton
+              booking={booking}
+              settings={settings}
+              sessionId={sessionId}
+            />
+          </div>
+        )}
         <Sponsor settings={settings} />
         <ResetChat
           setChatHistory={setChatHistory}

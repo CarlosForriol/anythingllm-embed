@@ -167,6 +167,8 @@ test("nothing personal is stored once the run is over", () => {
   const again = fromStorable(flow, JSON.parse(JSON.stringify(done)), 3);
   assert.equal(again.done, true);
   assert.equal(again.transcript[0].text, "¡Gracias!");
+  // The end the visitor reached survives a reload (its booking button).
+  assert.equal(again.endId, "p8");
 });
 
 test("an end that saves nothing needs no consent", () => {
