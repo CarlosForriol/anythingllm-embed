@@ -102,7 +102,7 @@ export function startRun(flow, at = 0) {
       done: false,
       declined: false,
     },
-    at,
+    at
   );
 }
 
