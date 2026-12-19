@@ -15,6 +15,7 @@ const TRANSLATIONS = {
     "server-error": "Server error",
     "antibot-title": "Security check",
     "opens-new-tab": "opens in a new tab",
+    "talk-to-person": "Talk to a person",
   },
   lead: {
     title: "We'll call you",
@@ -37,6 +38,15 @@ const TRANSLATIONS = {
       "Thanks, {{name}}! We'll call you within 10 minutes during business hours.",
     "error-phone": "Check the phone number.",
     "error-required": "Fill in name and phone, and accept the call.",
+    "person-summary-prefix": "🙋 I would like to talk to a person",
+    "person-sent": "Request sent",
+    "person-thanks":
+      "Thank you, {{name}}! Someone from the team will contact you.",
+    "person-consent":
+      "I agree that a person from the company contacts me about this request.",
+    "person-subtitle":
+      "Leave your details and someone from the team will get back to you.",
+    "person-title": "Talk to a person",
   },
   flow: {
     back: "Back",

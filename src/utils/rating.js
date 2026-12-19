@@ -20,8 +20,12 @@ export function canRate({ role, error, ratingId, noRating }) {
   return role === "assistant" && !error && !!ratingId && !hidden;
 }
 
-/** Attaches the locator to the latest assistant answer of the live history. */
-export function attachRatingId(history, ratingId) {
+/**
+ * Attaches the locator to the latest assistant answer of the live history.
+ * `unanswered` (#162) marks an answer the assistant could not give, so the
+ * widget can offer to talk to a person under it.
+ */
+export function attachRatingId(history, ratingId, unanswered = false) {
   if (typeof ratingId !== "string" || !ratingId) return history;
   const index = history.findLastIndex((m) => m.role === "assistant");
   if (index === -1) return history;
@@ -30,6 +34,7 @@ export function attachRatingId(history, ratingId) {
     ...next[index],
     ratingId,
     rating: next[index].rating ?? null,
+    ...(unanswered === true ? { unanswered: true } : {}),
   };
   return next;
 }

@@ -12,11 +12,12 @@ function currentSessionId() {
   return window.localStorage.getItem(`allm_${embedId}_session_id`) || "";
 }
 
-function wasSent(sessionId) {
+function wasSent(sessionId, persona) {
   try {
     const key = leadSentStorageKey(
       embedderSettings.settings.embedId,
-      sessionId
+      sessionId,
+      persona,
     );
     return window.localStorage.getItem(key) === "1";
   } catch {
@@ -27,11 +28,16 @@ function wasSent(sessionId) {
 const inputClass =
   "allm-w-full allm-rounded-[12px] allm-border allm-border-lex-input-border allm-bg-lex-input allm-text-lex-input-ink allm-px-3 allm-py-2 allm-text-sm allm-outline-none focus:allm-border-lex-accent";
 
-/** Contact form the assistant opens inside the conversation (#67). */
-export default function LeadForm() {
+/**
+ * Contact form the assistant opens inside the conversation (#67). With
+ * `wantsPerson` (#162) it is the «Hablar con una persona» request: same form,
+ * same consent and guards, and the contact is flagged so the company knows the
+ * visitor asked to be contacted. `personaText` is what the company promises.
+ */
+export default function LeadForm({ wantsPerson = false, personaText = null }) {
   const { t } = useTranslation();
   const sessionId = currentSessionId();
-  const [sent, setSent] = useState(() => wasSent(sessionId));
+  const [sent, setSent] = useState(() => wasSent(sessionId, wantsPerson));
   const [sending, setSending] = useState(false);
   // Same id on every retry of this form, so a lost answer cannot store it twice.
   const submissionId = useRef(v4());
@@ -68,14 +74,16 @@ export default function LeadForm() {
     setError(null);
     const bestTime = t(`lead.${form.bestTime}`);
     const summary = [
-      `${t("lead.summary-prefix")}: ${form.name.trim()}`,
+      `${t(wantsPerson ? "lead.person-summary-prefix" : "lead.summary-prefix")}: ${form.name.trim()}`,
       form.phone.trim(),
       form.business.trim(),
       `${t("lead.best-time-label")}: ${bestTime}`,
     ]
       .filter(Boolean)
       .join(" · ");
-    const reply = t("lead.thanks", { name: form.name.trim().split(/\s+/)[0] });
+    const reply = t(wantsPerson ? "lead.person-thanks" : "lead.thanks", {
+      name: form.name.trim().split(/\s+/)[0],
+    });
 
     try {
       await ChatService.submitLead(embedderSettings.settings, sessionId, {
@@ -84,6 +92,7 @@ export default function LeadForm() {
         business: form.business.trim(),
         bestTime: form.bestTime,
         consent: form.consent,
+        ...(wantsPerson ? { wantsPerson: true } : {}),
         submissionId: submissionId.current,
         ...(form.trap ? { [HONEYPOT_FIELD]: form.trap } : {}),
         summary,
@@ -91,13 +100,17 @@ export default function LeadForm() {
       });
       try {
         window.localStorage.setItem(
-          leadSentStorageKey(embedderSettings.settings.embedId, sessionId),
-          "1"
+          leadSentStorageKey(
+            embedderSettings.settings.embedId,
+            sessionId,
+            wantsPerson,
+          ),
+          "1",
         );
       } catch {}
       setSent(true);
       window.dispatchEvent(
-        new CustomEvent(LEAD_SUBMITTED_EVENT, { detail: { summary, reply } })
+        new CustomEvent(LEAD_SUBMITTED_EVENT, { detail: { summary, reply } }),
       );
     } catch (e) {
       setError(e.message);
@@ -110,7 +123,7 @@ export default function LeadForm() {
     return (
       <div className="allm-ml-[12px] allm-mr-[48px] allm-mt-2 allm-flex allm-items-center allm-gap-x-2 allm-rounded-[16px] allm-border allm-border-lex-line allm-bg-lex-window allm-px-4 allm-py-3 allm-text-sm allm-text-lex-ink">
         <CheckCircle size={18} weight="fill" className="allm-text-lex-accent" />
-        {t("lead.sent")}
+        {t(wantsPerson ? "lead.person-sent" : "lead.sent")}
       </div>
     );
   }
@@ -127,12 +140,17 @@ export default function LeadForm() {
           <Phone size={14} weight="bold" />
         </span>
         <span className="allm-text-sm allm-font-semibold">
-          {t("lead.title")}
+          {t(wantsPerson ? "lead.person-title" : "lead.title")}
         </span>
       </div>
       <p className="allm-text-xs allm-text-lex-ink-muted allm-m-0">
-        {t("lead.subtitle")}
+        {t(wantsPerson ? "lead.person-subtitle" : "lead.subtitle")}
       </p>
+      {wantsPerson && personaText && (
+        <p className="allm-text-xs allm-font-semibold allm-text-lex-ink allm-m-0">
+          {personaText}
+        </p>
+      )}
       <input
         className={inputClass}
         name="name"
@@ -193,7 +211,7 @@ export default function LeadForm() {
           className="allm-mt-0.5"
         />
         <span>
-          {t("lead.consent")}{" "}
+          {t(wantsPerson ? "lead.person-consent" : "lead.consent")}{" "}
           {privacyUrl && (
             <a
               href={privacyUrl}

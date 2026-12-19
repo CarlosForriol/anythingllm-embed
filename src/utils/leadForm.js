@@ -3,6 +3,13 @@
 // intent; the widget hides it and renders the contact form under the reply.
 export const LEAD_FORM_MARKER = "[[formulario]]";
 export const LEAD_SUBMITTED_EVENT = "lexppia-embed-lead-submitted";
+// «Hablar con una persona» (#162): anything in the widget asks the chat to
+// open the contact form flagged as a request to be contacted by a person.
+export const PERSONA_OPEN_EVENT = "lexppia-embed-open-persona";
+
+export function leadSentStorageKey(embedId, sessionId, persona = false) {
+  return `allm_${embedId}_${sessionId}_lead_sent${persona ? "_person" : ""}`;
+}
 
 const MARKER_RE = /\[\[\s*formulario\s*\]\]/gi;
 // While streaming, a half-written marker ("[[form") must not flash on screen.
@@ -15,8 +22,4 @@ export function splitLeadMarker(content) {
   MARKER_RE.lastIndex = 0;
   const clean = text.replace(MARKER_RE, "").replace(PARTIAL_MARKER_RE, "");
   return { text: clean.trimEnd(), hasForm };
-}
-
-export function leadSentStorageKey(embedId, sessionId) {
-  return `allm_${embedId}_${sessionId}_lead_sent`;
 }

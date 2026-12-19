@@ -15,6 +15,7 @@ const TRANSLATIONS = {
     "server-error": "Error del servidor",
     "antibot-title": "Comprobación de seguridad",
     "opens-new-tab": "se abre en otra pestaña",
+    "talk-to-person": "Hablar con una persona",
   },
   lead: {
     title: "Te llamamos",
@@ -37,6 +38,15 @@ const TRANSLATIONS = {
       "¡Gracias, {{name}}! Te llamamos en menos de 10 minutos en horario laboral.",
     "error-phone": "Revisa el teléfono.",
     "error-required": "Rellena nombre, teléfono y acepta la llamada.",
+    "person-summary-prefix": "🙋 Quiero hablar con una persona",
+    "person-sent": "Solicitud enviada",
+    "person-thanks":
+      "¡Gracias, {{name}}! Una persona del equipo te contactará.",
+    "person-consent":
+      "Acepto que una persona de la empresa me contacte sobre esta solicitud.",
+    "person-subtitle":
+      "Déjanos tus datos y una persona del equipo te contesta.",
+    "person-title": "Hablar con una persona",
   },
   flow: {
     back: "Atrás",

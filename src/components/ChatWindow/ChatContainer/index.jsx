@@ -3,7 +3,8 @@ import ChatHistory from "./ChatHistory";
 import PromptInput from "./PromptInput";
 import handleChat from "@/utils/chat";
 import ChatService from "@/models/chatService";
-import { LEAD_SUBMITTED_EVENT } from "@/utils/leadForm";
+import { LEAD_SUBMITTED_EVENT, PERSONA_OPEN_EVENT } from "@/utils/leadForm";
+import LeadForm from "./ChatHistory/LeadForm";
 import { FlowControls } from "@/components/FlowStep";
 import { mergeFlow } from "@/flow/merge";
 export const SEND_TEXT_EVENT = "anythingllm-embed-send-prompt";
@@ -15,10 +16,13 @@ export default function ChatContainer({
   flow = null,
   aiCountRef = null,
   booking = null,
+  persona = null,
 }) {
   const [message, setMessage] = useState("");
   const [loadingResponse, setLoadingResponse] = useState(false);
   const [chatHistory, setChatHistory] = useState(knownHistory);
+  // «Hablar con una persona» (#162): the contact form, opened on request.
+  const [personaOpen, setPersonaOpen] = useState(false);
 
   // Guided conversation (#161): its messages join the chat in order, and its
   // pending question is offered under the last message.
@@ -26,7 +30,7 @@ export default function ChatContainer({
   if (aiCountRef) aiCountRef.current = chatHistory.length;
   const shownHistory = useMemo(
     () => (flowOn ? mergeFlow(chatHistory, flow.run.transcript) : chatHistory),
-    [chatHistory, flowOn, flow?.run?.transcript]
+    [chatHistory, flowOn, flow?.run?.transcript],
   );
 
   // Resync history if the ref to known history changes
@@ -123,8 +127,8 @@ export default function ChatContainer({
             setLoadingResponse,
             setChatHistory,
             remHistory,
-            _chatHistory
-          )
+            _chatHistory,
+          ),
       );
       return;
     }
@@ -158,6 +162,13 @@ export default function ChatContainer({
   }, []);
 
   useEffect(() => {
+    if (!persona) return;
+    const open = () => setPersonaOpen(true);
+    window.addEventListener(PERSONA_OPEN_EVENT, open);
+    return () => window.removeEventListener(PERSONA_OPEN_EVENT, open);
+  }, [persona]);
+
+  useEffect(() => {
     window.addEventListener(SEND_TEXT_EVENT, handleAutofillEvent);
     return () => {
       window.removeEventListener(SEND_TEXT_EVENT, handleAutofillEvent);
@@ -171,14 +182,21 @@ export default function ChatContainer({
           settings={settings}
           history={shownHistory}
           flowControls={
-            flowOn ? (
-              <FlowControls
-                flow={flow}
-                settings={settings}
-                sessionId={sessionId}
-                booking={booking}
-                busy={loadingResponse}
-              />
+            flowOn || (persona && personaOpen) ? (
+              <>
+                {flowOn && (
+                  <FlowControls
+                    flow={flow}
+                    settings={settings}
+                    sessionId={sessionId}
+                    booking={booking}
+                    busy={loadingResponse}
+                  />
+                )}
+                {persona && personaOpen && (
+                  <LeadForm wantsPerson personaText={persona.text} />
+                )}
+              </>
             ) : null
           }
         />

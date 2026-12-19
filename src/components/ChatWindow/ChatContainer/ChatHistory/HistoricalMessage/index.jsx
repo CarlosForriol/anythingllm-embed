@@ -6,7 +6,7 @@ import { embedderSettings } from "@/main";
 import { v4 } from "uuid";
 import { formatDate } from "@/utils/date";
 import { useTranslation } from "react-i18next";
-import { splitLeadMarker } from "@/utils/leadForm";
+import { splitLeadMarker, PERSONA_OPEN_EVENT } from "@/utils/leadForm";
 import LeadForm from "../LeadForm";
 import Rating from "@/components/Rating";
 import { canRate } from "@/utils/rating";
@@ -52,8 +52,9 @@ const HistoricalMessage = forwardRef(
       allowLeadForm = true,
       ratingId = null,
       rating = null,
+      unanswered = false,
     },
-    ref
+    ref,
   ) => {
     const { t } = useTranslation();
     const textSize = !!embedderSettings.settings.textSize
@@ -64,12 +65,12 @@ const HistoricalMessage = forwardRef(
     // Extract content between think tags if they exist
     const thinkMatches = message?.match(/<think>([\s\S]*?)<\/think>/g) || [];
     const thoughts = thinkMatches.map((match) =>
-      match.replace(/<think>|<\/think>/g, "").trim()
+      match.replace(/<think>|<\/think>/g, "").trim(),
     );
 
     // Get the response content without the think tags
     const { text: responseContent, hasForm } = splitLeadMarker(
-      message?.replace(/<think>[\s\S]*?<\/think>/g, "").trim() || ""
+      message?.replace(/<think>[\s\S]*?<\/think>/g, "").trim() || "",
     );
     const showLeadForm =
       role === "assistant" && !error && hasForm && allowLeadForm;
@@ -113,7 +114,7 @@ const HistoricalMessage = forwardRef(
                     className={`allm-whitespace-pre-line allm-flex allm-flex-col allm-gap-y-1 ${textSize} allm-leading-[20px]`}
                     dangerouslySetInnerHTML={{
                       __html: DOMPurify.sanitize(
-                        renderMarkdown(responseContent)
+                        renderMarkdown(responseContent),
                       ),
                     }}
                   />
@@ -130,6 +131,21 @@ const HistoricalMessage = forwardRef(
           noRating: embedderSettings.settings.noRating,
         }) && <Rating ratingId={ratingId} initial={rating} />}
 
+        {role === "assistant" && !error && unanswered && (
+          <div className="allm-ml-[12px] allm-mt-1">
+            <button
+              type="button"
+              data-persona-offer=""
+              onClick={() =>
+                window.dispatchEvent(new CustomEvent(PERSONA_OPEN_EVENT))
+              }
+              className="allm-cursor-pointer allm-font-sans allm-px-3 allm-py-1 allm-min-h-[32px] allm-rounded-full allm-bg-transparent allm-border allm-border-solid allm-border-lex-accent allm-text-lex-accent allm-text-[12.5px] allm-font-semibold hover:allm-bg-lex-button hover:allm-text-lex-button-ink"
+            >
+              {t("chat.talk-to-person")}
+            </button>
+          </div>
+        )}
+
         {showLeadForm && <LeadForm />}
 
         {sentAt && (
@@ -141,7 +157,7 @@ const HistoricalMessage = forwardRef(
         )}
       </div>
     );
-  }
+  },
 );
 
 export default memo(HistoricalMessage);
