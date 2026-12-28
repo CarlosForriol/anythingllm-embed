@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useRef } from "react";
 import ChatHistory from "./ChatHistory";
 import PromptInput from "./PromptInput";
 import handleChat from "@/utils/chat";
@@ -23,6 +23,8 @@ export default function ChatContainer({
   const [chatHistory, setChatHistory] = useState(knownHistory);
   // «Hablar con una persona» (#162): the contact form, opened on request.
   const [personaOpen, setPersonaOpen] = useState(false);
+  const [personaRequest, setPersonaRequest] = useState(0);
+  const personaRef = useRef(null);
 
   // Guided conversation (#161): its messages join the chat in order, and its
   // pending question is offered under the last message.
@@ -161,9 +163,19 @@ export default function ChatContainer({
     };
   }, []);
 
+  // Every press of the button brings the whole form into view, also when it
+  // is already open and the visitor has scrolled away from it.
+  useEffect(() => {
+    if (!personaRequest) return;
+    personaRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }, [personaRequest]);
+
   useEffect(() => {
     if (!persona) return;
-    const open = () => setPersonaOpen(true);
+    const open = () => {
+      setPersonaOpen(true);
+      setPersonaRequest((n) => n + 1);
+    };
     window.addEventListener(PERSONA_OPEN_EVENT, open);
     return () => window.removeEventListener(PERSONA_OPEN_EVENT, open);
   }, [persona]);
@@ -194,7 +206,9 @@ export default function ChatContainer({
                   />
                 )}
                 {persona && personaOpen && (
-                  <LeadForm wantsPerson personaText={persona.text} />
+                  <div ref={personaRef}>
+                    <LeadForm wantsPerson personaText={persona.text} />
+                  </div>
                 )}
               </>
             ) : null

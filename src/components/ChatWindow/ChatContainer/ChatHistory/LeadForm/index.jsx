@@ -26,7 +26,7 @@ function wasSent(sessionId, persona) {
 }
 
 const inputClass =
-  "allm-w-full allm-rounded-[12px] allm-border allm-border-lex-input-border allm-bg-lex-input allm-text-lex-input-ink allm-px-3 allm-py-2 allm-text-sm allm-outline-none focus:allm-border-lex-accent";
+  "allm-box-border allm-w-full allm-rounded-[12px] allm-border allm-border-lex-input-border allm-bg-lex-input allm-text-lex-input-ink allm-px-3 allm-py-2 allm-text-sm allm-outline-none focus:allm-border-lex-accent";
 
 /**
  * Contact form the assistant opens inside the conversation (#67). With
