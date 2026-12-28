@@ -2,7 +2,14 @@ import { useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { embedderSettings } from "@/main";
 import { honeypot, HONEYPOT_ATTRS, OFFSCREEN } from "@/utils/antibot";
-import { currentStep, awaiting, canGoBack, safeUrl } from "@/flow/runtime";
+import {
+  currentStep,
+  awaiting,
+  canGoBack,
+  safeUrl,
+  stepById,
+} from "@/flow/runtime";
+import BookingButton from "@/components/BookingButton";
 
 // Choice chips: outlined in the brand button color so they read as tappable
 // and never as another message bubble. Hover/focus fills with the button
@@ -199,7 +206,13 @@ function FieldForm({ step, flow, hybrid, busy, labelId }) {
  * field or consent, plus "back" and "start again". In hybrid mode it sits
  * under whatever the AI answered, so the visitor can pick the thread up again.
  */
-export function FlowControls({ flow, settings, busy = false }) {
+export function FlowControls({
+  flow,
+  settings,
+  sessionId = null,
+  booking = null,
+  busy = false,
+}) {
   const { t } = useTranslation();
   const labelId = useId();
   const ref = useRef(null);
@@ -255,10 +268,25 @@ export function FlowControls({ flow, settings, busy = false }) {
 
   let body = null;
   if (run.done) {
+    // An end that offers the booking page shows its button under the message.
+    const offersBooking =
+      !run.declined && booking && stepById(flow.flow, run.endId)?.booking;
     body = run.declined ? null : (
-      <p ref={ref} tabIndex={-1} className="allm-sr-only">
-        {t("flow.finished")}
-      </p>
+      <>
+        <p ref={ref} tabIndex={-1} className="allm-sr-only">
+          {t("flow.finished")}
+        </p>
+        {offersBooking && (
+          <div className="allm-mx-[12px]">
+            <BookingButton
+              booking={booking}
+              settings={settings}
+              sessionId={sessionId}
+              variant="primary"
+            />
+          </div>
+        )}
+      </>
     );
   } else if (flow.sending) {
     body = (

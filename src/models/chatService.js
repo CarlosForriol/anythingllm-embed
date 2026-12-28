@@ -32,6 +32,14 @@ const ChatService = {
         Object.defineProperty(messages, "flowMode", {
           value: res.flowMode ?? "ai",
         });
+        // Booking page of the widget, when the company set one (#162).
+        Object.defineProperty(messages, "booking", {
+          value: res.booking ?? null,
+        });
+        // «Hablar con una persona», only when the company turned it on (#162).
+        Object.defineProperty(messages, "persona", {
+          value: res.persona ?? null,
+        });
         return messages;
       })
       .catch((e) => {

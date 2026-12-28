@@ -36,3 +36,11 @@ test("the locator goes on the latest assistant answer only", () => {
   assert.equal(history[3].ratingId, undefined);
   assert.equal(attachRatingId(history, ""), history);
 });
+
+test("an unanswered answer is marked so the widget can offer a person", () => {
+  const history = [{ role: "user" }, { role: "assistant", content: "No sé" }];
+  const marked = attachRatingId(history, "abc", true);
+  assert.equal(marked[1].unanswered, true);
+  assert.equal(attachRatingId(history, "abc")[1].unanswered, undefined);
+  assert.equal(attachRatingId(history, "abc", false)[1].unanswered, undefined);
+});

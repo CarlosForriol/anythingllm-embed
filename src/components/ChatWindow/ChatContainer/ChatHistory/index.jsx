@@ -69,7 +69,7 @@ export default function ChatHistory({
   // it renders the form.
   const leadFormIndex = history.findLastIndex(
     (message) =>
-      message.role === "assistant" && splitLeadMarker(message.content).hasForm
+      message.role === "assistant" && splitLeadMarker(message.content).hasForm,
   );
 
   return (
@@ -80,7 +80,8 @@ export default function ChatHistory({
     >
       <div className="allm-flex allm-flex-col allm-gap-y-4">
         {history.map((props, index) => {
-          if (props.flow) return <FlowBubble key={`flow-${index}`} item={props} />;
+          if (props.flow)
+            return <FlowBubble key={`flow-${index}`} item={props} />;
           const isLastMessage = index === history.length - 1;
           const isLastBotReply =
             index === history.length - 1 && props.role === "assistant";
@@ -115,6 +116,7 @@ export default function ChatHistory({
               allowLeadForm={index === leadFormIndex}
               ratingId={props.ratingId}
               rating={props.rating}
+              unanswered={props.unanswered === true}
             />
           );
         })}
@@ -170,7 +172,9 @@ function SuggestedMessages({ settings }) {
           type="button"
           onClick={() => {
             window.dispatchEvent(
-              new CustomEvent(SEND_TEXT_EVENT, { detail: { command: content } })
+              new CustomEvent(SEND_TEXT_EVENT, {
+                detail: { command: content },
+              }),
             );
           }}
           className={`msg-suggestion allm-border-none allm-cursor-pointer allm-font-sans allm-px-[14px] allm-py-2 allm-rounded-full allm-bg-lex-window allm-text-lex-ink allm-text-[13px] allm-font-semibold allm-text-left allm-shadow-[inset_0_0_0_1px_var(--lex-line)] hover:allm-bg-lex-surface-hover`}

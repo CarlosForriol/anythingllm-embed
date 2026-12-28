@@ -5,6 +5,8 @@ export default function useChatHistory(settings = null, sessionId = null) {
   const [loading, setLoading] = useState(true);
   const [messages, setMessages] = useState([]);
   const [flowMode, setFlowMode] = useState(null);
+  const [booking, setBooking] = useState(null);
+  const [persona, setPersona] = useState(null);
 
   useEffect(() => {
     async function fetchChatHistory() {
@@ -12,9 +14,11 @@ export default function useChatHistory(settings = null, sessionId = null) {
       try {
         const formattedMessages = await ChatService.embedSessionHistory(
           settings,
-          sessionId
+          sessionId,
         );
         setFlowMode(formattedMessages.flowMode ?? "ai");
+        setBooking(formattedMessages.booking ?? null);
+        setPersona(formattedMessages.persona ?? null);
         setMessages(formattedMessages);
         setLoading(false);
       } catch (error) {
@@ -31,5 +35,7 @@ export default function useChatHistory(settings = null, sessionId = null) {
     setChatHistory: setMessages,
     loading,
     flowMode,
+    booking,
+    persona,
   };
 }

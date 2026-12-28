@@ -6,7 +6,7 @@ export default function handleChat(
   setLoadingResponse,
   setChatHistory,
   remHistory,
-  _chatHistory
+  _chatHistory,
 ) {
   const {
     uuid,
@@ -20,7 +20,11 @@ export default function handleChat(
 
   // The server announces which locator rates the answer just stored (#160).
   if (type === "leppiRating") {
-    const next = attachRatingId(_chatHistory, chatResult.ratingId);
+    const next = attachRatingId(
+      _chatHistory,
+      chatResult.ratingId,
+      chatResult.unanswered === true,
+    );
     _chatHistory.splice(0, _chatHistory.length, ...next);
     setChatHistory([..._chatHistory]);
     return;

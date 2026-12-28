@@ -1,9 +1,10 @@
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useRef } from "react";
 import ChatHistory from "./ChatHistory";
 import PromptInput from "./PromptInput";
 import handleChat from "@/utils/chat";
 import ChatService from "@/models/chatService";
-import { LEAD_SUBMITTED_EVENT } from "@/utils/leadForm";
+import { LEAD_SUBMITTED_EVENT, PERSONA_OPEN_EVENT } from "@/utils/leadForm";
+import LeadForm from "./ChatHistory/LeadForm";
 import { FlowControls } from "@/components/FlowStep";
 import { mergeFlow } from "@/flow/merge";
 export const SEND_TEXT_EVENT = "anythingllm-embed-send-prompt";
@@ -14,10 +15,16 @@ export default function ChatContainer({
   knownHistory = [],
   flow = null,
   aiCountRef = null,
+  booking = null,
+  persona = null,
 }) {
   const [message, setMessage] = useState("");
   const [loadingResponse, setLoadingResponse] = useState(false);
   const [chatHistory, setChatHistory] = useState(knownHistory);
+  // «Hablar con una persona» (#162): the contact form, opened on request.
+  const [personaOpen, setPersonaOpen] = useState(false);
+  const [personaRequest, setPersonaRequest] = useState(0);
+  const personaRef = useRef(null);
 
   // Guided conversation (#161): its messages join the chat in order, and its
   // pending question is offered under the last message.
@@ -25,7 +32,7 @@ export default function ChatContainer({
   if (aiCountRef) aiCountRef.current = chatHistory.length;
   const shownHistory = useMemo(
     () => (flowOn ? mergeFlow(chatHistory, flow.run.transcript) : chatHistory),
-    [chatHistory, flowOn, flow?.run?.transcript]
+    [chatHistory, flowOn, flow?.run?.transcript],
   );
 
   // Resync history if the ref to known history changes
@@ -122,8 +129,8 @@ export default function ChatContainer({
             setLoadingResponse,
             setChatHistory,
             remHistory,
-            _chatHistory
-          )
+            _chatHistory,
+          ),
       );
       return;
     }
@@ -156,6 +163,23 @@ export default function ChatContainer({
     };
   }, []);
 
+  // Every press of the button brings the whole form into view, also when it
+  // is already open and the visitor has scrolled away from it.
+  useEffect(() => {
+    if (!personaRequest) return;
+    personaRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }, [personaRequest]);
+
+  useEffect(() => {
+    if (!persona) return;
+    const open = () => {
+      setPersonaOpen(true);
+      setPersonaRequest((n) => n + 1);
+    };
+    window.addEventListener(PERSONA_OPEN_EVENT, open);
+    return () => window.removeEventListener(PERSONA_OPEN_EVENT, open);
+  }, [persona]);
+
   useEffect(() => {
     window.addEventListener(SEND_TEXT_EVENT, handleAutofillEvent);
     return () => {
@@ -170,12 +194,27 @@ export default function ChatContainer({
           settings={settings}
           history={shownHistory}
           flowControls={
-            flowOn ? (
-              <FlowControls
-                flow={flow}
-                settings={settings}
-                busy={loadingResponse}
-              />
+            flowOn || (persona && personaOpen) ? (
+              <>
+                {flowOn && (
+                  <FlowControls
+                    flow={flow}
+                    settings={settings}
+                    sessionId={sessionId}
+                    booking={booking}
+                    busy={loadingResponse}
+                  />
+                )}
+                {persona && personaOpen && (
+                  <div ref={personaRef} className="allm-scroll-mb-8">
+                    <LeadForm
+                      wantsPerson
+                      personaText={persona.text}
+                      onClose={() => setPersonaOpen(false)}
+                    />
+                  </div>
+                )}
+              </>
             ) : null
           }
         />

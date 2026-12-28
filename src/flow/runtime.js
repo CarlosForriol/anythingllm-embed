@@ -102,7 +102,7 @@ export function startRun(flow, at = 0) {
       done: false,
       declined: false,
     },
-    at,
+    at
   );
 }
 
@@ -272,6 +272,7 @@ export function fromStorable(flow, stored, flowVersion, at = 0) {
     const end = stepById(flow, stored.endId);
     return {
       ...startRun(flow, at),
+      endId: end ? end.id : undefined,
       transcript: end
         ? [
             {

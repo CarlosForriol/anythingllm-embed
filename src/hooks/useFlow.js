@@ -8,6 +8,7 @@ import {
   answerField,
   skipField,
   answerConsent,
+  currentStep,
   goBack,
   leadSubmission,
   finish,
@@ -108,6 +109,8 @@ export default function useFlow(settings, sessionId, aiCountRef, flowMode) {
     ChatService.submitLead(settings, sessionId, {
       ...payload.lead,
       consent: true,
+      // An end offering «Hablar con una persona» flags the contact (#162).
+      ...(currentStep(flow, run)?.persona ? { wantsPerson: true } : {}),
       submissionId: submissionRef.current,
       flow: { version: config.version, answers: payload.answers },
     })
