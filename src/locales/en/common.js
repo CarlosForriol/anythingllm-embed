@@ -17,6 +17,7 @@ const TRANSLATIONS = {
     "talk-to-person": "Talk to a person",
   },
   lead: {
+    close: "Close form",
     title: "We'll call you",
     subtitle: "Leave your details and we'll call you to go over your case.",
     name: "Name",

@@ -1,7 +1,7 @@
 import React, { useRef, useState } from "react";
 import { v4 } from "uuid";
 import { useTranslation } from "react-i18next";
-import { CheckCircle, Phone } from "@phosphor-icons/react";
+import { CheckCircle, Phone, X } from "@phosphor-icons/react";
 import { embedderSettings } from "@/main";
 import ChatService from "@/models/chatService";
 import { HONEYPOT_ATTRS, HONEYPOT_FIELD, OFFSCREEN } from "@/utils/antibot";
@@ -34,7 +34,11 @@ const inputClass =
  * same consent and guards, and the contact is flagged so the company knows the
  * visitor asked to be contacted. `personaText` is what the company promises.
  */
-export default function LeadForm({ wantsPerson = false, personaText = null }) {
+export default function LeadForm({
+  wantsPerson = false,
+  personaText = null,
+  onClose = null,
+}) {
   const { t } = useTranslation();
   const sessionId = currentSessionId();
   const [sent, setSent] = useState(() => wasSent(sessionId, wantsPerson));
@@ -142,6 +146,17 @@ export default function LeadForm({ wantsPerson = false, personaText = null }) {
         <span className="allm-text-sm allm-font-semibold">
           {t(wantsPerson ? "lead.person-title" : "lead.title")}
         </span>
+        {onClose && (
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label={t("lead.close")}
+            title={t("lead.close")}
+            className="allm-ml-auto allm-flex allm-h-7 allm-w-7 allm-shrink-0 allm-items-center allm-justify-center allm-rounded-full allm-border-none allm-bg-transparent allm-p-0 allm-text-lex-ink-muted allm-cursor-pointer hover:allm-bg-lex-input"
+          >
+            <X size={16} weight="bold" />
+          </button>
+        )}
       </div>
       <p className="allm-text-xs allm-text-lex-ink-muted allm-m-0">
         {t(wantsPerson ? "lead.person-subtitle" : "lead.subtitle")}

@@ -18,6 +18,7 @@ const TRANSLATIONS = {
     "talk-to-person": "Hablar con una persona",
   },
   lead: {
+    close: "Cerrar formulario",
     title: "Te llamamos",
     subtitle: "Déjanos tus datos y te llamamos para verlo con tu caso.",
     name: "Nombre",
