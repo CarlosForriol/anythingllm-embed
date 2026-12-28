@@ -206,7 +206,7 @@ export default function ChatContainer({
                   />
                 )}
                 {persona && personaOpen && (
-                  <div ref={personaRef}>
+                  <div ref={personaRef} className="allm-scroll-mb-8">
                     <LeadForm wantsPerson personaText={persona.text} />
                   </div>
                 )}
